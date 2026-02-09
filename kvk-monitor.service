@@ -1,0 +1,26 @@
+[Unit]
+Description=KVK Horeca Monitor - Dagelijkse monitoring van nieuwe horeca-inschrijvingen
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+Group=YOUR_USERNAME
+WorkingDirectory=/full/path/to/kvk-monitor
+Environment="PATH=/usr/bin:/usr/local/bin"
+ExecStart=/usr/bin/python3 /full/path/to/kvk-monitor/kvk_scheduler.py
+Restart=always
+RestartSec=60
+StandardOutput=append:/full/path/to/kvk-monitor/service.log
+StandardError=append:/full/path/to/kvk-monitor/service_error.log
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/full/path/to/kvk-monitor
+
+[Install]
+WantedBy=multi-user.target
